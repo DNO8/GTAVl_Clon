@@ -1,3 +1,7 @@
+---
+ import '../styles/global.css'
+ import KeepScrolling from '@assets/keep-scrolling.svg';
+---
 <!doctype html>
 <html lang="en">
 	<head>
@@ -9,16 +13,71 @@
 	</head>
 	<body>
 		<slot />
+		<KeepScrolling id="keep-scrolling" class="fixed bottom-3 left-0 right-0 mx-auto text-pink-300 drop-shadow-2xl animate-bounce-pulse "/>
 	</body>
 </html>
 
 <style is:global>
+	@import "tailwindcss";
+
+	@theme{
+		--font-sans:"GTA",sysyem-ui,sans-serif;
+		--font-narrow:"GTANarrow",sysyem-ui,sans-serif;
+		--animate-bounce-pulse: bounce-pulse 2s ease-in-out infinite;
+	}
+	@keyframes bounce-pulse {
+		0%,100% {
+			transform: translateY(0);
+			scale:0.8;
+			opacity:0.8;
+		}
+		50% {
+			transform: translateY(-5px);
+			scale:1;
+			opacity:1;
+		}
+		
+	}
 	html,
 	body {
+		overflow-x: hidden;
+		overscroll-behavior: none;
+		background-color: #131212;
+		font-family: GTA;
+		color: white;
 		margin: 0;
-		width: 100%;
+		width: 100vw;
 		height: 300vh;
 		width: 100vw;
 		height: 300vh;
+	}
+	@font-face {
+		font-family: "GTA";
+		src: url("/fonts/gta-regular.woff") format("woff");
+		font-weight: normal;
+		font-style: normal;
+		font-display: swap;
+	}
+	
+	@font-face {
+		font-family: "GTA";
+		src: url("/fonts/gta-semibold.woff") format("woff");
+		font-weight: semi-bold;
+		font-style: normal;
+		font-display: swap;
+	}
+	@font-face {
+		font-family: "GTA";
+		src: url("/fonts/gta-bold.woff") format("woff");
+		font-weight: bold;
+		font-style: normal;
+		font-display: swap;
+	}
+	@font-face {
+		font-family: "GTANarrow";
+		src: url("/fonts/gta-narrow.woff") format("woff");
+		font-weight: normal;
+		font-style: normal;
+		font-display: swap;
 	}
 </style>
